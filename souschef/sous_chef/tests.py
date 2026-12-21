@@ -6,7 +6,7 @@ from django.contrib.auth.models import User
 from django.core.management import call_command
 from django.db import connection
 from django.db.migrations.executor import MigrationExecutor
-from django.test import TransactionTestCase
+from django.test import TestCase, TransactionTestCase
 
 METHODS = ("GET", "POST", "PUT", "DELETE", "HEAD", "OPTIONS")
 
@@ -100,3 +100,12 @@ class TestMigrations(TransactionTestCase):
         In the end, ensure that the tested app has its latest migration.
         """
         call_command("migrate", self.app, verbosity=0)
+
+
+class ReferrerPolicyTestCase(TestCase):
+    def test_referrer_sent_to_map_tile_servers(self):
+        """OpenStreetMap tiles are blocked when no Referer is sent."""
+        response = self.client.get(settings.LOGIN_URL)
+        self.assertEqual(
+            response.headers["Referrer-Policy"], "strict-origin-when-cross-origin"
+        )
