@@ -60,6 +60,12 @@ CSRF_TRUSTED_ORIGINS = (
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
+# Django's default ("same-origin") strips the Referer header from cross-origin
+# requests. OpenStreetMap's tile servers require it and answer with an
+# "Access blocked" tile otherwise. This policy sends only the origin
+# (scheme + host) to other sites, never the path.
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 
 # Application definition
