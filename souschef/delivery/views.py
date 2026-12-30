@@ -321,7 +321,7 @@ class MealInformation(LoginRequiredMixin, PermissionRequiredMixin, generic.View)
                 reverse_lazy("delivery:meal")
                 + f"?delivery_date={request.POST['delivery_date']}"
             )
-        elif "_update" in request.POST:
+        elif "_update" in request.POST:  # noqa: SIM102
             # update ingredients of main dish and ingredients of sides
             if form.is_valid():
                 ingredients = form.cleaned_data["ingredients"]

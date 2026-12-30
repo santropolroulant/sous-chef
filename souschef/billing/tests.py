@@ -232,7 +232,7 @@ class BillingSummaryViewTestCase(SousChefTestMixin, TestCase):
         self.assertEqual(response.status_code, 200)
 
     def test_csv_export(self):
-        EXPECTED_ORDER_TOTAL = 105
+        EXPECTED_ORDER_TOTAL = 118
 
         # Setup
         user = User.objects.create_user(
@@ -322,10 +322,10 @@ class BillingSummaryViewTestCase(SousChefTestMixin, TestCase):
         self.assertEqual(
             sorted(items),
             [
-                ("4", "Popote roulante", "24.00"),
-                ("4", "Popote roulante_Low income", "18.00"),
-                ("4", "Popote roulante_Low income Large", "21.00"),
-                ("4", "Popote roulante_Repas Large", "28.00"),
+                ("4", "Popote roulante", "28.00"),
+                ("4", "Popote roulante_Low income", "20.00"),
+                ("4", "Popote roulante_Low income Large", "24.00"),
+                ("4", "Popote roulante_Repas Large", "32.00"),
                 ("8", "Popote roulante_Extra", "8.00"),
                 ("8", "Popote roulante_Extra Low Income", "6.00"),
             ],

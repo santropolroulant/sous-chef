@@ -2,6 +2,7 @@ import datetime
 import random
 import urllib.parse
 from datetime import date
+from decimal import Decimal
 from unittest import skip
 
 from django.contrib.auth.models import User
@@ -45,6 +46,7 @@ from souschef.order.models import (
     Order_item,
     OrderStatusChange,
 )
+from souschef.order.prices import get_main_dish_unit_price, get_side_unit_price
 from souschef.sous_chef.tests import TestMixin as SousChefTestMixin
 
 
@@ -377,7 +379,7 @@ class OrderAutoCreateOnDefaultsTestCase(TestCase):
         random_order = random.choice(created)
         self.assertEqual(created.count(), len(self.ongoing_clients))
         # Every client has the same defaults
-        self.assertEqual(random_order.price, 13.00)
+        self.assertEqual(random_order.price, 15.00)
 
     def test_auto_create_orders_no_delivery(self):
         """
@@ -457,7 +459,7 @@ class OrderManualCreateTestCase(SousChefTestMixin, TestCase):
         main_dish = order.orders.get(component_group=COMPONENT_GROUP_CHOICES_MAIN_DISH)
         self.assertEqual(main_dish.total_quantity, 3)
         self.assertEqual(main_dish.size, "R")
-        self.assertEqual(main_dish.price, 18.0)
+        self.assertEqual(main_dish.price, 21.0)
         self.assertTrue(main_dish.billable_flag)
 
         # check sides
@@ -512,7 +514,7 @@ class OrderManualCreateTestCase(SousChefTestMixin, TestCase):
         main_dish = order.orders.get(component_group=COMPONENT_GROUP_CHOICES_MAIN_DISH)
         self.assertEqual(main_dish.total_quantity, 10)
         self.assertEqual(main_dish.size, "R")
-        self.assertEqual(main_dish.price, 60.0)
+        self.assertEqual(main_dish.price, 70.0)
         self.assertTrue(main_dish.billable_flag)
 
         # check sides
@@ -566,7 +568,7 @@ class OrderManualCreateTestCase(SousChefTestMixin, TestCase):
         main_dish = order.orders.get(component_group=COMPONENT_GROUP_CHOICES_MAIN_DISH)
         self.assertEqual(main_dish.total_quantity, 3)
         self.assertEqual(main_dish.size, "L")
-        self.assertEqual(main_dish.price, 21.0)
+        self.assertEqual(main_dish.price, 24.0)
         self.assertTrue(main_dish.billable_flag)
 
     def test_create_regular_order_with_low_income_client(self):
@@ -593,7 +595,7 @@ class OrderManualCreateTestCase(SousChefTestMixin, TestCase):
         main_dish = order.orders.get(component_group=COMPONENT_GROUP_CHOICES_MAIN_DISH)
         self.assertEqual(main_dish.total_quantity, 3)
         self.assertEqual(main_dish.size, "R")
-        self.assertEqual(main_dish.price, 13.5)
+        self.assertEqual(main_dish.price, 15)
         self.assertTrue(main_dish.billable_flag)
 
     def test_create_large_order_with_low_income_client(self):
@@ -620,7 +622,7 @@ class OrderManualCreateTestCase(SousChefTestMixin, TestCase):
         main_dish = order.orders.get(component_group=COMPONENT_GROUP_CHOICES_MAIN_DISH)
         self.assertEqual(main_dish.total_quantity, 3)
         self.assertEqual(main_dish.size, "L")
-        self.assertEqual(main_dish.price, 15.75)
+        self.assertEqual(main_dish.price, 18)
         self.assertTrue(main_dish.billable_flag)
 
 
@@ -1865,3 +1867,24 @@ class OrderDetailViewTestCase(SousChefTestMixin, OrderTestCase):
         response = self.client.get(url)
         # Check
         self.assertEqual(response.status_code, 200)
+
+
+class PricesTestCase(TestCase):
+    def test_get_main_dish_unit_price(self):
+        self.assertEqual(
+            Decimal("7.00"), get_main_dish_unit_price(rate_type="default", size="R")
+        )
+        self.assertEqual(
+            Decimal("5.00"), get_main_dish_unit_price(rate_type="low income", size="R")
+        )
+
+        self.assertEqual(
+            Decimal("8.00"), get_main_dish_unit_price(rate_type="default", size="L")
+        )
+        self.assertEqual(
+            Decimal("6.00"), get_main_dish_unit_price(rate_type="low income", size="L")
+        )
+
+    def test_get_side_unit_price(self):
+        self.assertEqual(Decimal("1.00"), get_side_unit_price(rate_type="default"))
+        self.assertEqual(Decimal("0.75"), get_side_unit_price(rate_type="low income"))
