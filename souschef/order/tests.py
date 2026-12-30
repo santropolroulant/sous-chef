@@ -1877,9 +1877,6 @@ class PricesTestCase(TestCase):
         self.assertEqual(
             Decimal("5.00"), get_main_dish_unit_price(rate_type="low income", size="R")
         )
-        self.assertEqual(
-            Decimal("3.50"), get_main_dish_unit_price(rate_type="solidary", size="R")
-        )
 
         self.assertEqual(
             Decimal("8.00"), get_main_dish_unit_price(rate_type="default", size="L")
@@ -1887,11 +1884,7 @@ class PricesTestCase(TestCase):
         self.assertEqual(
             Decimal("6.00"), get_main_dish_unit_price(rate_type="low income", size="L")
         )
-        self.assertEqual(
-            Decimal("4.25"), get_main_dish_unit_price(rate_type="solidary", size="L")
-        )
 
     def test_get_side_unit_price(self):
         self.assertEqual(Decimal("1.00"), get_side_unit_price(rate_type="default"))
         self.assertEqual(Decimal("0.75"), get_side_unit_price(rate_type="low income"))
-        self.assertEqual(Decimal("0.50"), get_side_unit_price(rate_type="solidary"))

@@ -1,4 +1,3 @@
-
 from django.utils.translation import gettext_lazy as _
 
 from souschef.member.types import RateType
@@ -24,12 +23,10 @@ CONTACT_TYPE_CHOICES = (
 RATE_TYPE: tuple[tuple[RateType, str], ...] = (
     ("default", _("Default")),
     ("low income", _("Low income")),
-    ("solidary", _("Solidary")),
 )
 
 RATE_TYPE_DEFAULT = RATE_TYPE[0][0]
 RATE_TYPE_LOW_INCOME = RATE_TYPE[1][0]
-RATE_TYPE_SOLIDARY = RATE_TYPE[2][0]
 
 PAYMENT_TYPE = (
     (" ", _("----")),
